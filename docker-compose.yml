@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # 운영 환경에서는 반드시 실제 비밀값으로 교체하세요.
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-me-in-production}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./meeting_action_tracker.db}
+    restart: unless-stopped

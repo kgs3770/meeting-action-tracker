@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E: pycodestyle errors, F: pyflakes, UP: pyupgrade, I: isort.
+# B008 (Depends() in defaults) is intentionally not selected: it is the
+# idiomatic FastAPI dependency-injection pattern.
+select = ["E", "F", "UP", "I"]
